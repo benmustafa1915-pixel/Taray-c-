@@ -1,0 +1,66 @@
+name: Kale APK derle
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip paketlerini ac (varsa)
+        run: |
+          for z in $(ls *.zip 2>/dev/null | sort); do
+            echo "Aciliyor: $z"
+            unzip -o "$z"
+          done
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Imza anahtari yoksa uret
+        id: key
+        run: |
+          if [ ! -f kale.keystore ]; then
+            keytool -genkeypair -keystore kale.keystore -alias kale -keyalg RSA -keysize 2048 \
+              -validity 36500 -storepass kalekale -keypass kalekale \
+              -dname "CN=Kale, O=Kale, C=TR"
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: APK derle
+        run: gradle --no-daemon assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kale-apk
+          path: app/build/outputs/apk/release/*.apk
+
+      - name: Imza anahtarini repoya kaydet
+        if: steps.key.outputs.created == 'true'
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add kale.keystore
+          git commit -m "Imza anahtari eklendi"
+          git push
+
+      - name: Release olustur (APK dogrudan indirilebilsin)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" app/build/outputs/apk/release/*.apk \
+            --title "Kale derleme ${{ github.run_number }}" \
+            --notes "Otomatik derleme"
