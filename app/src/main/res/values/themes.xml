@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kale_bg">#121212</color>
+    <color name="ic_bg">#3B2A6B</color>
+
+    <style name="Theme.Kale" parent="android:Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/kale_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>
