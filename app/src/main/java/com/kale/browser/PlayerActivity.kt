@@ -158,7 +158,7 @@ class PlayerModel(val player: ExoPlayer) {
         toast((if (sec >= 0) "+" else "-") + Math.abs(sec) + " sn")
     }
 
-    fun setSpeed(s: Float) {
+    fun changeSpeed(s: Float) {
         speed = s
         player.setPlaybackSpeed(s)
     }
