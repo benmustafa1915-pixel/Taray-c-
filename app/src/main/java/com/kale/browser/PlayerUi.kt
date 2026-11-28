@@ -529,7 +529,7 @@ private fun GestureLayer(m: PlayerModel, host: PlayerHost) {
                                 "speed" -> {
                                     g.level = (g.level + delta * 3f).coerceIn(0.25f, 4f)
                                     val s = (g.level * 20f).roundToInt() / 20f
-                                    if (s != m.speed) m.setSpeed(s)
+                                    if (s != m.speed) m.changeSpeed(s)
                                     m.toast("Hız " + fmtSpeed(s) + "x")
                                 }
                             }
@@ -1016,11 +1016,11 @@ private fun QualityPanel(m: PlayerModel) {
 private fun SpeedPanel(m: PlayerModel) {
     for (s in speedList()) {
         PanelRow(fmtSpeed(s) + "x", selected = abs(m.speed - s) < 0.01f) {
-            m.setSpeed(s)
+            m.changeSpeed(s)
         }
     }
     SliderRow("Özel hız", fmtSpeed(m.speed) + "x", m.speed, 0.25f..4f) {
-        m.setSpeed((it * 20f).roundToInt() / 20f)
+        m.changeSpeed((it * 20f).roundToInt() / 20f)
     }
 }
 
