@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sayfa açılamadı</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: __BG__; color: __FG__; font-family: system-ui, Roboto, sans-serif; padding: 24px; }
+  .box { max-width: 440px; width: 100%; }
+  h1 { font-size: 22px; font-weight: 600; margin: 0 0 10px; }
+  p { color: __SUB__; line-height: 1.5; margin: 0 0 8px; word-break: break-word; }
+  .url { font-size: 13px; opacity: .8; }
+  button { margin-top: 18px; height: 46px; padding: 0 26px; border: 0; border-radius: 23px;
+    background: __ACC__; color: #fff; font-size: 15px; font-weight: 500; }
+  .ic { font-size: 44px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="ic">&#9888;</div>
+  <h1 id="t"></h1>
+  <p id="m"></p>
+  <p class="url" id="u"></p>
+  <button id="r">Yeniden dene</button>
+</div>
+<script>
+  var URLX = __URL__;
+  document.getElementById('t').textContent = __TITLE__;
+  document.getElementById('m').textContent = __MSG__;
+  document.getElementById('u').textContent = URLX;
+  document.getElementById('r').addEventListener('click', function () { location.href = URLX; });
+</script>
+</body>
+</html>
