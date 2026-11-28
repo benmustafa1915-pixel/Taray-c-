@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="kale_settings.xml" />
+    <include domain="database" path="kale.db" />
+    <exclude domain="sharedpref" path="kale_lock.xml" />
+    <exclude domain="sharedpref" path="kale_tabs.xml" />
+</full-backup-content>
